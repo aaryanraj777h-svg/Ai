@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1d">
+<title>Nova AI Academy | Learn Artificial Intelligence</title>
+<style>
+:root{--bg:#080d1d;--panel:#111a30;--text:#f4f7ff;--muted:#aab6ce;--cyan:#65e6ff;--violet:#a78bfa;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 15% 10%,rgba(91,83,230,.19),transparent 30%),radial-gradient(circle at 85% 40%,rgba(23,191,220,.13),transparent 32%)}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,20px);background:rgba(8,13,29,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;letter-spacing:.4px;font-size:20px}.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:999px;background:linear-gradient(100deg,#5ce1f5,#9d8cff);color:#08101f;font-weight:800;border:0;cursor:pointer;box-shadow:0 8px 30px rgba(91,210,245,.2);transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.hero{min-height:650px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px;max-width:1180px;margin:auto;padding:85px 24px 75px}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid rgba(101,230,255,.3);border-radius:999px;padding:8px 13px;color:var(--cyan);font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+.pulse{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 15px var(--cyan);animation:pulse 1.5s infinite}
+h1{font-size:clamp(43px,6vw,76px);line-height:1.03;letter-spacing:-3px;margin:23px 0}
+.gradient{background:linear-gradient(90deg,var(--cyan),#b4a3ff 65%,#f0a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.section-intro{color:var(--muted);font-size:17px;line-height:1.8;max-width:590px}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:30px}
+.btn-outline{border:1px solid var(--line);border-radius:999px;padding:12px 19px;color:#e7edff;font-weight:700;transition:.25s}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.visual{height:420px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;width:330px;height:330px;border:1px solid rgba(101,230,255,.25);border-radius:50%;animation:spin 24s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(167,139,250,.25);border-radius:50%;inset:28px}
+.orbit:after{inset:62px;border-color:rgba(101,230,255,.2)}
+.core{width:190px;height:190px;border-radius:38px;display:grid;place-items:center;font-size:68px;background:linear-gradient(145deg,rgba(101,230,255,.2),rgba(167,139,250,.2));border:1px solid rgba(255,255,255,.25);box-shadow:0 0 90px rgba(83,190,245,.22),inset 0 0 35px rgba(255,255,255,.05);animation:float 4s ease-in-out infinite}
+.float-card{position:absolute;background:rgba(17,26,48,.88);border:1px solid var(--line);border-radius:14px;padding:13px 16px;box-shadow:0 15px 40px #0005;backdrop-filter:blur(10px);font-size:13px;animation:float 5s ease-in-out infinite}
+.float-card b{display:block;color:var(--cyan);font-size:16px;margin-bottom:3px}.fc1{top:48px;left:0}.fc2{right:0;bottom:65px;animation-delay:-2s}.fc3{left:5px;bottom:35px;animation-delay:-1s}
+.section{max-width:1120px;margin:auto;padding:85px 24px}
+.section-head{text-align:center;margin-bottom:42px}.kicker{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-1.5px;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:25px;border-radius:20px;background:linear-gradient(145deg,rgba(20,31,56,.92),rgba(12,19,37,.92));border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-7px);border-color:rgba(101,230,255,.5)}
+.icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(101,230,255,.1);font-size:24px;margin-bottom:18px}
+.card h3{margin:0 0 10px;font-size:19px}.card p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.points{display:grid;gap:15px}.point{display:flex;gap:13px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:#111a3080}
+.check{color:var(--cyan);font-size:20px}.point p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.quote{padding:35px;border-radius:22px;border:1px solid rgba(167,139,250,.3);background:linear-gradient(135deg,rgba(91,83,230,.15),rgba(23,191,220,.08))}
+.quote strong{font-size:25px;line-height:1.35}.quote p{color:var(--muted);line-height:1.7}
+.contact-box{border:1px solid rgba(101,230,255,.25);border-radius:24px;padding:28px;background:linear-gradient(140deg,rgba(17,26,48,.98),rgba(20,28,54,.85));}
+.contact-top{text-align:center;margin-bottom:24px}.contact-top p{color:var(--muted);line-height:1.6}
+iframe{display:block;width:100%;height:850px;border:0;border-radius:14px;background:white}
+.direct{text-align:center;color:var(--muted);font-size:13px;margin-top:15px}.direct a{color:var(--cyan);text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:#8491aa;font-size:13px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:65px;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.visual{height:340px}.orbit{width:270px;height:270px}.core{width:155px;height:155px}.cards{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}.fc1{left:2%}.fc2{right:2%}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.section{padding:65px 18px}.hero{padding-left:18px;padding-right:18px}h1{letter-spacing:-2px}.visual{height:300px}.orbit{width:235px;height:235px}.core{width:135px;height:135px;font-size:54px}.float-card{font-size:11px;padding:10px 12px}.fc1{top:22px}.fc2{bottom:40px}.fc3{bottom:10px}.contact-box{padding:14px}iframe{height:900px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="#home">NOVA<span>AI</span> ACADEMY</a>
+  <div class="navlinks"><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="#contact">Join a Class</a>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="reveal">
+    <div class="eyebrow"><span class="pulse"></span> Learn the future, today</div>
+    <h1>Unlock the Power of <span class="gradient">Artificial Intelligence</span></h1>
+    <p>Build practical AI skills, explore powerful tools, and turn your ideas into real-world projects. Start your AI learning journey with clear lessons designed for curious beginners and ambitious creators.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#contact">Enquire About Classes ↗</a>
+      <a class="btn-outline" href="#courses">Explore Courses</a>
+    </div>
+  </div>
+  <div class="visual reveal" aria-label="Animated AI illustration">
+    <div class="orbit"></div><div class="core">✧</div>
+    <div class="float-card fc1"><b>AI Skills</b>Learn by doing</div>
+    <div class="float-card fc2"><b>Build Projects</b>Turn ideas into reality</div>
+    <div class="float-card fc3"><b>Think Smarter</b>Create with confidence</div>
+  </div>
+</section>
+
+<section class="section" id="courses">
+  <div class="section-head reveal"><div class="kicker">What you can learn</div><h2>Explore the world of AI</h2><p class="section-intro" style="margin:0 auto">Understand the concepts and tools shaping the future of technology.</p></div>
+  <div class="cards">
+    <article class="card reveal"><div class="icon">🤖</div><h3>AI Fundamentals</h3><p>Understand what artificial intelligence is, how it works, and where it is used in everyday life.</p></article>
+    <article class="card reveal"><div class="icon">✍️</div><h3>Prompt Engineering</h3><p>Learn to write effective prompts and get more useful results from modern AI assistants.</p></article>
+    <article class="card reveal"><div class="icon">🎨</div><h3>AI Creativity Tools</h3><p>Explore AI-powered tools for creating images, content, ideas, and digital experiences.</p></article>
+    <article class="card reveal"><div class="icon">💻</div><h3>AI for Productivity</h3><p>Discover practical ways to use AI for research, learning, planning, and everyday tasks.</p></article>
+    <article class="card reveal"><div class="icon">🧠</div><h3>Machine Learning Basics</h3><p>Get introduced to data, models, and the basic ideas behind machine learning.</p></article>
+    <article class="card reveal"><div class="icon">🚀</div><h3>Practical Projects</h3><p>Apply what you learn through guided activities and beginner-friendly project ideas.</p></article>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="why">
+    <div class="reveal"><div class="kicker">Why learn with us</div><h2>Make technology work for your ideas.</h2><p class="section-intro">Our learning approach focuses on understanding, exploration, and practical use. Whether you are completely new to AI or ready to expand your skills, take the next step at your own pace.</p></div>
+    <div class="points reveal">
+      <div class="point"><span class="check">✓</span><div><b>Beginner-friendly learning</b><p>Start with the basics and build your knowledge step by step.</p></div></div>
+      <div class="point"><span class="check">✓</span><div><b>Practical demonstrations</b><p>Explore real AI tools and see how they can be used.</p></div></div>
+      <div class="point"><span class="check">✓</span><div><b>Creative problem solving</b><p>Use AI to explore ideas and approach challenges in new ways.</p></div></div>
+      <div class="point"><span class="check">✓</span><div><b>Learn at your pace</b><p>Build confidence through guided learning and practice.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="contact-box reveal">
+    <div class="contact-top"><div class="kicker">Contact us</div><h2>Ready to start learning?</h2><p>Fill out the enquiry form below. We look forward to hearing from you.</p></div>
+    <iframe src="https://tally.so/r/8NdAEo" title="AI Classes Contact and Enquiry Form" loading="lazy"></iframe>
+    <div class="direct">Having trouble viewing the form? <a href="https://tally.so/r/8NdAEo" target="_blank" rel="noopener noreferrer">Open the form directly</a>.</div>
+  </div>
+</section>
+</main>
+<footer>© <span id="year"></span> Nova AI Academy. Learn. Create. Innovate.</footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("show");observer.unobserve(entry.target);}
+  });
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
